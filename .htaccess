@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Alias khusus: /project_cv/Admin (huruf besar, sesuai contoh pada soal) -> folder admin/
+RewriteRule ^Admin$ admin/index.php [L]
+RewriteRule ^Admin/(.*)$ admin/$1 [L,QSA]
+
+# Jangan rewrite jika file/folder memang ada (css, admin/, login.php, dst)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# /project_cv/username -> index.php?user=username
+RewriteRule ^([a-zA-Z0-9_\-]+)/?$ index.php?user=$1 [QSA,L]
